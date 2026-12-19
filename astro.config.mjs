@@ -1,13 +1,21 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
+import { site, shareImage, shareAlt } from './src/seo';
+
 export default defineConfig({
-  site: 'https://miniexp.com',
+  site,
   output: 'static',
   trailingSlash: 'always',
   integrations: [
     starlight({
       title: 'Mini记账',
+      head: [
+        { tag: 'meta', attrs: { property: 'og:image', content: shareImage } },
+        { tag: 'meta', attrs: { property: 'og:image:alt', content: shareAlt } },
+        { tag: 'meta', attrs: { name: 'twitter:image', content: shareImage } },
+        { tag: 'meta', attrs: { name: 'twitter:image:alt', content: shareAlt } },
+      ],
       disable404Route: true,
       favicon: '/images/app-icon.png',
       locales: { root: { lang: 'zh-CN', label: '简体中文' } },

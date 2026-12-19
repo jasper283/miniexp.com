@@ -1,12 +1,35 @@
 ---
 import '../styles/home.css';
+import { shareImage, shareAlt } from '../seo';
 import AndroidDownload from '../components/AndroidDownload.astro';
 import FeatureShowcase from '../components/FeatureShowcase.astro';
 
 const appStore = 'https://apps.apple.com/cn/app/id6740423258';
 const apk = 'https://example.invalid/minexp.apk';
-const title = 'Mini记账 · 简单好用的记账 App';
-const description = '记录每天的收支，看看钱花在哪，分账户管好资产。Mini记账支持 iOS 和 Android。';
+const title = 'Mini记账官网｜日常记账、预算管理与收支统计 App';
+const description = '用 Mini记账记录每天的收入和支出，按分类查看消费趋势，设置月度预算，管理银行卡、现金和信用卡。支持多账本、账单导入和多设备同步，适用于 iPhone、iPad 和 Android。';
+const canonical = new URL('/', Astro.site).href;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Mini记账',
+  url: canonical,
+  inLanguage: 'zh-CN',
+  description,
+  publisher: { '@type': 'Organization', name: '深圳市予乐想科技有限公司' },
+  about: {
+    '@type': 'MobileApplication',
+    name: 'Mini记账',
+    url: canonical,
+    description,
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: ['iOS', 'iPadOS', 'Android'],
+    installUrl: appStore,
+    image: new URL('/images/app-icon.png', canonical).href,
+    screenshot: ['ipad.webp', 'overview-screen.webp', 'statistics-screen.webp', 'accounts-screen.webp']
+      .map(file => new URL('/images/' + file, canonical).href),
+  },
+};
 
 const icons = [
   'M4 5q0-2 2-2h13v18H6q-2 0-2-2zM4 19q0-2 2-2h13M8 7h7',
@@ -39,7 +62,23 @@ const moreFeatures = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#ffffff" />
-    <link rel="canonical" href={Astro.site?.href} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mini记账" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={shareAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={shareImage} />
+    <meta name="twitter:image:alt" content={shareAlt} />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
     <link rel="icon" href="/images/app-icon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/images/app-icon.png" />
     <title>{title}</title>
