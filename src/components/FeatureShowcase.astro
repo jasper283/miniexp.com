@@ -1,0 +1,45 @@
+---
+const features = [
+  {
+    label: '日常记账',
+    title: '随手记下每一笔',
+    description: '选分类、输金额，几步记下当天的收支。日常开销和旅行花费可以分账本记录。',
+    screen: 'entry',
+    alt: 'Mini记账的分类与金额录入界面',
+  },
+  {
+    label: '收支统计',
+    title: '看清钱花在哪',
+    description: '看收支趋势，也看每个分类占了多少。按时间和分类回顾，找出变化最大的开销。',
+    screen: 'statistics',
+    alt: 'Mini记账的支出分类统计界面',
+  },
+  {
+    label: '资产管理',
+    title: '把账户放在一起管',
+    description: '现金、银行卡和信用卡分开记，账户余额和资产变化一起看。',
+    screen: 'accounts',
+    alt: 'Mini记账的资产总览与账户列表',
+  },
+] as const;
+---
+
+<section id="features" class="feature-showcase" aria-labelledby="feature-heading">
+  <div class="wrap">
+    <h2 class="section-heading" id="feature-heading">从日常收支到账户资产</h2>
+    <div class="feature-list">
+      {features.map(({ label, title, description, screen, alt }) => (
+        <article class="feature-row">
+          <div class="feature-copy">
+            <span>{label}</span>
+            <h3>{title}</h3>
+            <p>{description}</p>
+          </div>
+          <div class="phone-frame">
+            <img src={`/images/${screen}-screen.webp`} width="603" height="1311" alt={alt} loading="lazy" />
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

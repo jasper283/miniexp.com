@@ -1,0 +1,42 @@
+:root {
+  --sl-font:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  --sl-color-bg-nav:#1d1d1f;
+  --sl-color-bg-sidebar:#1d1d1f;
+  --sl-color-bg:#101010;
+  --sl-color-hairline-light:#38383b;
+  --sl-color-accent:#56adff;
+  --sl-color-accent-high:#cbe4ff;
+  --sl-color-accent-low:#18365a;
+  --sl-color-text:#dedee1;
+}
+:root[data-theme='light'] {
+  --sl-color-bg-nav:#fff;
+  --sl-color-bg:#fff;
+  --sl-color-bg-sidebar:#f5f5f7;
+  --sl-color-hairline-light:#dedee2;
+  --sl-color-accent:#0066cc;
+  --sl-color-accent-low:#eaf4ff;
+  --sl-color-accent-high:#004789;
+  --sl-color-white:#1d1d1f;
+  --sl-color-text:#424245;
+}
+header.header {
+  background:color-mix(in srgb,var(--sl-color-bg-nav) 88%,transparent);
+  -webkit-backdrop-filter:blur(20px);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--sl-color-hairline-light);
+}
+.docs-brand { font-size:20px; letter-spacing:-.035em }
+.sidebar-content a { border-radius:9px; padding:.55rem .8rem }
+.sidebar-content a[aria-current=page] { background:var(--sl-color-bg); color:var(--sl-color-accent); font-weight:600 }
+main .content-panel:first-child { padding-block:clamp(2rem,5vw,4rem) 2rem }
+main h1 { letter-spacing:-.045em; font-size:clamp(1.875rem,4vw,3.25rem); font-weight:650 }
+.sl-markdown-content { line-height:1.85 }
+.sl-markdown-content h2 { font-size:1.55rem; letter-spacing:-.025em }
+.guides a {
+  display:block; background:var(--sl-color-bg-sidebar); border-radius:20px;
+  margin-block:1rem; padding:1.6rem; text-decoration:none; color:var(--sl-color-text);
+}
+.guides strong { display:block; font-size:1.3rem; margin-bottom:.3rem; color:var(--sl-color-white) }
+.guides strong::after { content:"›"; float:right; color:var(--sl-color-accent) }
+.guides a:hover strong { color:var(--sl-color-accent) }

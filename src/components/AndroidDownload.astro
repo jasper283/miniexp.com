@@ -1,0 +1,66 @@
+---
+import { renderSVG } from 'uqr';
+
+interface Props { apk: string }
+const { apk } = Astro.props;
+const qr = renderSVG(apk, { border: 4, ecc: 'M' });
+---
+<a class="button android" id="android-download" href={apk} download>
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M2 17a10 10 0 0 1 20 0ZM7 9 4 4m13 5 3-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="7.5" cy="13" r="1.2" fill="white"/>
+    <circle cx="16.5" cy="13" r="1.2" fill="white"/>
+  </svg>Android手机
+</a>
+<dialog aria-labelledby="apk-title" id="apk-dialog">
+  <form method="dialog"><button aria-label="关闭" autofocus>×</button></form>
+  <h2 id="apk-title">下载 Android 版</h2>
+  <div class="qr" role="img" aria-label="Mini记账 APK 下载二维码" set:html={qr} />
+  <p>用 Android 手机扫码下载</p>
+  <div class="divider">或</div>
+  <a class="button primary" href={apk} download>直接下载 APK</a>
+</dialog>
+
+<script>
+  const link = document.querySelector<HTMLAnchorElement>('#android-download')!;
+  const panel = document.querySelector<HTMLDialogElement>('#apk-dialog')!;
+  const mobile = /Android|iPhone|iPod|iPad|Mobile/i.test(navigator.userAgent)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (!mobile && typeof panel.showModal === 'function') {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      panel.showModal();
+    });
+    panel.addEventListener('click', (event) => {
+      if (event.target !== panel) return;
+      const rect = panel.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right ||
+          event.clientY < rect.top || event.clientY > rect.bottom) panel.close();
+    });
+  }
+</script>
+
+<style>
+  .android { background:white; color:#101a2c; border:1px solid #d2d2d7 }
+  .android:hover { background:#f5f5f7; border-color:#aaa }
+  dialog {
+    margin:auto; width:min(376px,92vw); max-height:90dvh; padding:40px 32px 32px;
+    border:0; border-radius:26px; color:var(--ink); text-align:center;
+    box-shadow:0 18px 70px #0002;
+  }
+  dialog::backdrop { background:#0006; backdrop-filter:blur(5px) }
+  button {
+    position:absolute; right:14px; top:14px; border:0; border-radius:50%;
+    width:32px; height:32px; cursor:pointer; color:#424245; background:#eeeef0;
+    font:23px/1 sans-serif;
+  }
+  button:hover { background:#dddde0 }
+  h2 { font-size:24px; letter-spacing:-.03em }
+  .qr { width:min(215px,100%); margin:16px auto 0 }
+  .qr :global(svg) { width:100%; display:block; shape-rendering:crispEdges }
+  dialog p { margin:0; font-size:16px; color:var(--ink); text-indent:0 }
+  .divider { display:flex; align-items:center; gap:14px; color:var(--muted); margin:20px 0; font-size:13px }
+  .divider::before,.divider::after { content:""; height:1px; background:#e1e1e6; flex:1 }
+</style>
