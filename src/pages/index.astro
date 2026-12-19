@@ -5,7 +5,7 @@ import AndroidDownload from '../components/AndroidDownload.astro';
 import FeatureShowcase from '../components/FeatureShowcase.astro';
 
 const appStore = 'https://apps.apple.com/cn/app/id6740423258';
-const apk = 'https://example.invalid/minexp.apk';
+const apk = new URL('/download/android', Astro.site).href;
 const title = 'Mini记账官网｜日常记账、预算管理与收支统计 App';
 const description = '用 Mini记账记录每天的收入和支出，按分类查看消费趋势，设置月度预算，管理银行卡、现金和信用卡。支持多账本、账单导入和多设备同步，适用于 iPhone、iPad 和 Android。';
 const canonical = new URL('/', Astro.site).href;
