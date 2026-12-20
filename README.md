@@ -14,5 +14,5 @@ npm run dev
 ## 内容来源
 
 - 设备截图来自 Minexp 中文版 iOS 模拟器（minexpDev，SCREENSHOT_MOCK=true），图标来自 Mini记账中国区 App Store。
-- 隐私政策、使用条款继续指向现有文档站的已发布页面。
+- 隐私政策和用户协议分别位于 `/docs/privacy/` 和 `/docs/terms/`，原文来自旧文档站。
 - Android 按钮与二维码共用 `https://miniexp.com/download/android`。发布新 APK 后，确认 COS 直链可下载，再更新服务器 `/etc/nginx/snippets/miniexp-android.conf` 的 302 目标，执行 `sudo nginx -t && sudo systemctl reload nginx`。无需重新构建官网。

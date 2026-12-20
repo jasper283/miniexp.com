@@ -29,6 +29,7 @@ export default defineConfig({
           items: ['docs/record', 'docs/books', 'docs/assets', 'docs/budget', 'docs/statistics'],
         },
         { label: '更多帮助', items: ['docs/settings', 'docs/account', 'docs/faq'] },
+        { label: '协议与政策', items: ['docs/privacy', 'docs/terms'] },
       ],
     }),
   ],
