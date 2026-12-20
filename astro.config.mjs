@@ -23,10 +23,12 @@ export default defineConfig({
       components: { SiteTitle: './src/components/DocsSiteTitle.astro' },
       sidebar: [
         { label: '帮助中心', slug: 'docs' },
+        { label: '入门指南', items: ['docs/getting-started', 'docs/import'] },
         {
           label: '使用指南',
-          items: ['docs/getting-started', 'docs/import', 'docs/budget'],
+          items: ['docs/record', 'docs/books', 'docs/assets', 'docs/budget', 'docs/statistics'],
         },
+        { label: '更多帮助', items: ['docs/settings', 'docs/account', 'docs/faq'] },
       ],
     }),
   ],
